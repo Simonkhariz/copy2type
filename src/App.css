@@ -1,227 +1,311 @@
-/* Base Extension Size */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand Color System */
+  --primary-green: #042E14;
+  --primary-orange: #F26B3A;
+  --soft-peach: #F7DFDA;
+  --white: #FFFFFF;
+  --bg-light: #FAFAFA;
+  --border-gray: #EAEAEA;
+  --text-gray: #666666;
+  --dark-text: #1A1A1A;
+}
+
+/* Base Extension Size & Mobile Layout System */
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  width: 350px; /* Extensions have a max width of 800px, 350px is a great sweet spot */
-  min-height: 400px;
-  background-color: #f8fafc;
-  color: #0f172a;
+  width: 380px; 
+  min-height: 550px;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--dark-text);
 }
 
 .app-container {
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Header */
+/* Navigation Style (Navbar) */
 header {
-  text-align: center;
-  margin-bottom: 20px;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 12px;
+  background-color: var(--white);
+  padding: 24px 24px 16px 24px;
+  border-bottom: 1px solid var(--border-gray);
+  text-align: left;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
 }
 
 header h1 {
   margin: 0;
-  font-size: 24px;
-  color: #3b82f6;
-  letter-spacing: -0.5px;
+  font-size: 34px; /* Mobile H1 sizing */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--primary-green);
 }
 
 header p {
-  margin: 4px 0 0 0;
+  margin: 0;
   font-size: 12px;
-  color: #64748b;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-gray);
 }
 
-/* Action Bar Layout */
+/* Reusing the settings button as a soft icon button */
+.settings-toggle-btn {
+  background: var(--soft-peach);
+  color: var(--primary-orange);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.settings-toggle-btn:hover {
+  background: #f0d0c8;
+}
+
+/* Spacing & Grid System */
+main {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* Large breathing room */
+}
+
+/* Action Bar */
 .action-bar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  flex-direction: column; /* Mobile single column stack */
+  gap: 12px;
+  margin-bottom: 0;
 }
 
+/* Button System */
 .primary-btn {
-  flex: 2; /* Takes up more space */
-  background-color: #3b82f6;
-  color: white;
+  background-color: var(--primary-orange);
+  color: var(--white);
   border: none;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
+  border-radius: 999px;
+  padding: 14px 28px;
   font-weight: 600;
-  transition: background-color 0.2s;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
 }
 
 .primary-btn:hover {
-  background-color: #2563eb;
+  background-color: #d95a2e;
+  box-shadow: 0px 4px 12px rgba(242, 107, 58, 0.2);
 }
 
-/* New Danger Button */
+/* Adapted the Danger button to fit the Secondary Button design system */
 .danger-btn {
-  flex: 1; /* Takes up less space */
-  background-color: #fee2e2;
-  color: #ef4444;
-  border: 1px solid #fca5a5;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
+  background-color: transparent;
+  color: var(--dark-text);
+  border: 1px solid var(--border-gray);
+  border-radius: 999px;
+  padding: 14px 28px;
   font-weight: 600;
-  transition: all 0.2s;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
 }
 
 .danger-btn:hover {
-  background-color: #fca5a5;
-  color: #b91c1c;
+  background-color: #fff0f0; 
+  border-color: #ffcccc;
+  color: #d32f2f;
 }
 
-/* List Items */
+/* Card System */
 .item-list {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .item {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 12px;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  background-color: var(--white);
+  border: 1px solid #EFEFEF;
+  border-radius: 24px; /* Soft mobile corners */
+  padding: 24px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,.04);
 }
 
+/* Typography inside Cards */
 .item p {
-  margin: 0 0 12px 0;
-  font-size: 14px;
-  line-height: 1.4;
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  line-height: 1.8;
+  font-weight: 400;
+  color: var(--dark-text);
+  background: transparent;
+  padding: 0;
   word-break: break-word;
-  color: #334155;
-  background: #f1f5f9;
-  padding: 8px;
-  border-radius: 4px;
 }
 
-/* Buttons inside the list */
 .item-actions {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
+/* Small Pill Buttons for card actions */
 .item-actions button {
   flex: 1;
-  padding: 8px 4px;
-  font-size: 12px;
+  background-color: transparent;
+  border: 1px solid var(--border-gray);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
   font-weight: 500;
-  border: 1px solid #cbd5e1;
-  background: white;
-  color: #475569;
-  border-radius: 6px;
+  color: var(--text-gray);
+  font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .item-actions button:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background-color: var(--bg-light);
+  color: var(--dark-text);
 }
 
+/* Highlighting the primary action in the card */
 .item-actions .type-btn {
-  background: #10b981;
-  color: white;
-  border-color: #10b981;
+  color: var(--primary-orange);
+  border-color: var(--soft-peach);
+  background-color: var(--soft-peach);
+  font-weight: 600;
 }
 
 .item-actions .type-btn:hover {
-  background: #059669;
+  background-color: #f0d0c8;
 }
 
 .item-actions .delete-btn:hover {
-  background: #fee2e2;
-  color: #ef4444;
-  border-color: #fca5a5;
+  background-color: #fff0f0;
+  color: #d32f2f;
+  border-color: #ffcccc;
 }
 
-/* Edit Textarea */
+/* Edit State Overrides */
+.edit-mode {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 .edit-textarea {
   width: 100%;
-  min-height: 80px;
-  padding: 8px;
-  margin-bottom: 12px;
-  border: 2px solid #3b82f6;
-  border-radius: 4px;
+  min-height: 100px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-gray);
+  border-radius: 16px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.8;
   resize: vertical;
   box-sizing: border-box;
-  color: #0f172a;
-  background-color: #ffffff;
+  color: var(--dark-text);
+  background-color: var(--bg-light);
 }
 
 .edit-textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--primary-orange);
+  background-color: var(--white);
 }
 
-
-/* Header Flexbox for Settings Button */
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.settings-toggle-btn {
-  background: none;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 4px 8px;
-  font-size: 12px;
-  cursor: pointer;
-  color: #475569;
-  transition: all 0.2s;
-}
-
-.settings-toggle-btn:hover {
-  background: #f1f5f9;
-}
-
-/* Settings Panel */
+/* Settings Menu Structure */
 .settings-panel {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 16px;
+  background: var(--white);
+  border: 1px solid #EFEFEF;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,.04);
 }
 
 .settings-panel h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-green);
   margin-top: 0;
-  font-size: 18px;
-  color: #0f172a;
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 8px;
+  margin-bottom: 24px;
+  border-bottom: none;
 }
 
 .setting-item {
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 .setting-item label {
-  display: block;
-  margin-bottom: 8px;
   font-size: 14px;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-gray);
+  display: block;
+  margin-bottom: 16px;
 }
 
-/* Range Slider Styling */
+.setting-item strong {
+  color: var(--primary-orange);
+}
+
 .speed-slider {
   width: 100%;
   margin: 8px 0;
+  accent-color: var(--primary-orange);
 }
 
 .slider-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  color: #64748b;
+  font-size: 12px;
+  color: var(--text-gray);
   font-weight: 500;
+  margin-top: 8px;
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px; /* Thin, minimal width */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Invisible track to keep it clean */
+  margin: 8px 0; /* Adds a little breathing room at the top and bottom */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D4D4D4; /* Soft, unobtrusive gray */
+  border-radius: 999px; /* Matches our pill buttons */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-gray); /* Darkens slightly when interacted with */
+}
+
+/* Optional: Make the textarea scrollbar match */
+.edit-textarea::-webkit-scrollbar {
+  width: 4px;
 }
